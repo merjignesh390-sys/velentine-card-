@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Card 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Background slideshow */
+.bg {
+    position: fixed;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 1.5s ease-in-out;
+    z-index: -2;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: -1;
+}
+
+/* INTRO */
+.intro {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+.open-btn {
+    background: white;
+    color: #e91e63;
+    padding: 18px 26px;
+    border-radius: 35px;
+    font-size: 18px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255,255,255,0.9);
+}
+
+/* CARD */
+.container {
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    padding: 30px;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+}
+
+.romantic {
+    font-family: 'Great Vibes', cursive;
+    font-size: 26px;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(0,0,0,0.6);
+}
+
+.name {
+    font-size: 38px;
+    color: #ffebee;
+    font-family: 'Pacifico', cursive;
+}
+
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-around;
+}
+
+button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.yes {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    color: white;
+}
+
+.no {
+    background: #eeeeee;
+}
+
+.heart-msg {
+    margin-top: 20px;
+    background: rgba(255,23,68,0.85);
+    color: white;
+    padding: 10px;
+    border-radius: 15px;
+}
+
+.thanks-btn {
+    margin-top: 25px;
+    background: linear-gradient(45deg, #e91e63, #ff6090);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 30px;
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 0; }
+    100% { transform: translateY(-110vh); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+    <button class="open-btn" onclick="openCard()">
+        💌 Open the card received from Bhavdip 💌
+    </button>
+</div>
+
+<!-- BACKGROUND -->
+<div class="bg" id="bg"></div>
+<div class="overlay"></div>
+
+<!-- CARD -->
+<div class="container" id="card">
+    <div class="card" id="mainCard">
+        <div class="romantic">
+            Hello my dear madam ji 🥰<br>
+            <span class="name">Manisha ji 😘</span><br>
+            will you be my valentine???? 🫣🫣
+        </div>
+
+        <div class="buttons">
+            <button class="yes" onclick="yesClicked()">Haanji 🫶🏻</button>
+            <button class="no" onclick="noClicked()">Nahi 🥹</button>
+        </div>
+
+        <div class="heart-msg" id="msg" style="display:none;"></div>
+    </div>
+</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="sadMusic">
+    <source src="sad.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="thanksMusic">
+    <source src="thanks.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* OPEN CARD */
+function openCard() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("card").style.display = "flex";
+
+    const bg = document.getElementById("bgMusic");
+    bg.volume = 0.5;
+    bg.play();
+}
+
+/* BACKGROUND SLIDESHOW */
+const photos = [
+    "manisha1.jpg",
+    "manisha2.jpg",
+    "manisha3.jpg"
+];
+
+let bgIndex = 0;
+const bgDiv = document.getElementById("bg");
+
+function changeBackground() {
+    bgDiv.style.backgroundImage = `url('${photos[bgIndex]}')`;
+    bgIndex = (bgIndex + 1) % photos.length;
+}
+changeBackground();
+setInterval(changeBackground, 4000);
+
+/* NO CLICK */
+let messages = [
+    "❤️ Dil se request hai 😣",
+    "❤️ Please mana mat karo 🥺",
+    "❤️ Sach me bohot special ho 💖",
+    "❤️ Ek chance to banta hai 🙈"
+];
+let count = 0;
+
+function noClicked() {
+    const msg = document.getElementById("msg");
+    msg.style.display = "block";
+    msg.innerText = messages[count % messages.length];
+    count++;
+
+    const sad = document.getElementById("sadMusic");
+    sad.currentTime = 0;
+    sad.play();
+
+    // ⏱️ sad music auto stop after 4 seconds
+    setTimeout(() => {
+        sad.pause();
+        sad.currentTime = 0;
+    }, 4000);
+}
+
+/* YES CLICK */
+function yesClicked() {
+    const thanks = document.getElementById("thanksMusic");
+    thanks.currentTime = 0;
+    thanks.play();
+
+    document.getElementById("mainCard").innerHTML = `
+        <div class="romantic">
+            I love you soooo much ❤️❤️<br>
+            I love you Princess 🫶🏻<br>
+            I love you cutie pie 💓<br>
+            I love you Darling 😘<br>
+            I love you Janeman 💟<br>
+            I love you meri lifeline 🧬<br>
+            I love you Manisha baby 💌
+        </div>
+
+        <button class="thanks-btn">
+            Thanks for accepting my proposal 😭
+        </button>
+    `;
+}
+
+/* HEARTS */
+setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
